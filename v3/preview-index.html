@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新頁面預覽 – JOY Interior Design</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;600&display=swap">
+<style>
+  :root{--cream:#eae5dc;--olive:#7a7b62;--dark:#3c3634;--muted:#8f877c;--line:#c7bdb0;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--cream);color:var(--dark);font-family:'Noto Sans TC','Outfit',sans-serif;font-weight:300;line-height:1.7;}
+  header{background:var(--olive);color:#fff;padding:34px 16px;text-align:center;}
+  header h1{font-weight:400;letter-spacing:.14em;font-size:1.6rem;}
+  header p{opacity:.85;font-size:.92rem;margin-top:4px;}
+  main{max-width:980px;margin:0 auto;padding:36px 16px 70px;}
+  h2{font-weight:600;font-size:1.05rem;letter-spacing:.12em;margin:34px 0 14px;display:flex;align-items:center;gap:14px;}
+  h2::after{content:"";flex:1;height:1px;background:var(--line);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
+  a.card{display:block;background:#fff8;border:1px solid var(--line);border-radius:6px;padding:18px 20px;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s;}
+  a.card:hover{transform:translateY(-3px);border-color:var(--olive);}
+  a.card b{display:block;font-weight:600;letter-spacing:.06em;margin-bottom:4px;}
+  a.card span{color:var(--muted);font-size:.88rem;}
+  .note{margin-top:40px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;}
+</style>
+</head>
+<body>
+<header><h1>新頁面預覽</h1><p>這是可以互動的 HTML 預覽，用來確認設計和功能，還不是 WordPress 正式版。</p></header>
+<main>
+  <h2>Insight &amp; Guide 列表頁（設計稿 002）</h2>
+  <div class="grid">
+    <a class="card" href="preview-insight-v1.html"><b>版本 1：跟設計稿</b><span>兩區上下排列；按 tab 平滑捲動到該區；每區有自己的頁碼；hashtag 可以篩選。</span></a>
+    <a class="card" href="preview-insight-v2.html"><b>版本 2：分頁切換＋動畫</b><span>每次只顯示一區，左右滑動切換，底線跟著滑；網址會跟著變；hashtag 可以篩選。</span></a>
+  </div>
+  <h2>文章頁（設計稿 003）</h2>
+  <div class="grid">
+    <a class="card" href="preview-article.html?id=1"><b>文章內頁</b><span>標題、日期、可以點的 hashtag、大圖、1／2／3 張相片行、上一篇／下一篇、相關文章、返回目錄。</span></a>
+  </div>
+  <h2>Harbour Green 項目頁：相片排版</h2>
+  <div class="grid">
+    <a class="card" href="preview-harbour-green-a.html"><b>版本 A：經典節奏</b><span>1 → 3 → 2 → 1 → 大＋細 → 2</span></a>
+    <a class="card" href="preview-harbour-green-b.html"><b>版本 B：雜誌感</b><span>2 → 1 → 3 → 細＋大 → 3</span></a>
+    <a class="card" href="preview-harbour-green-c.html"><b>版本 C：大圖為主</b><span>1 → 1 → 大＋細 → 3 → 1 → 3</span></a>
+  </div>
+  <p class="note">文章、圖片和中文翻譯都是示範內容。Harbour Green 的相片直接讀取正式網站 joydesign.com.hk 上的圖片。右上角「繁／EN」可以切換語言。</p>
+</main>
+</body>
+</html>
