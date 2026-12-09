@@ -1,0 +1,643 @@
+/* =========================================================
+   JOY Interior Design — Shared Stylesheet (Draft)
+   Palette / fonts taken from Adobe XD template.
+   Image areas use .ph placeholders — swap with <img> later.
+   ========================================================= */
+
+:root{
+  /* Colours from the 261125 XD design (exact hex) */
+  --taupe:#a88573;      /* rose-brown (Project Portfolio button) */
+  --olive:#7a785e;      /* header + tab bars + Learn More button */
+  --cream:#ebe6df;      /* page / section background */
+  --cream-2:#ebe6df;    /* alternate section bg (unified) */
+  --dark:#3b3632;       /* footer (all pages) */
+  --text:#3b3632;       /* main text */
+  --muted:#8f877c;      /* sub text */
+  --clay:#a88573;       /* buttons (Project Portfolio / Submit) */
+  --clay-dark:#94725f;  /* button hover */
+  --line:#c7bdb0;       /* borders */
+  --sand:#d9d5cd;       /* FAQ open row / light panels */
+  --stone:#bcb7b0;      /* inactive tab text */
+  --white:#f6f3ee;
+  --font-card:'Montserrat','Noto Sans TC',sans-serif;  /* project / article card titles */
+  --font-serif:'Noto Serif TC',serif;                  /* article big title */
+  --header-h:76px;
+  --max:1920px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Syne','Noto Sans TC',sans-serif; /* hero / headings (Syne SemiBold) */
+  --font-head:'Syne','Noto Sans TC',sans-serif;    /* headings (Syne SemiBold) */
+  --font-body:'Outfit','Noto Sans TC',sans-serif;  /* body text (Outfit) */
+  --font-ui:'Urbanist','Noto Sans TC',sans-serif;  /* menu + footer (Urbanist ExtraLight) */
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  font-weight:300;
+  color:var(--text);
+  background:var(--cream);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px;}
+/* The logo PNG has ~35px transparent left padding, so the visible "JOY" sits
+   35px inside the container edge. Keep the header (.nav) at its natural padding
+   but shift all OTHER content right 35px so it lines up under the visible logo. */
+.container:not(.nav){padding-left:calc(24px + 35px);padding-right:calc(24px + 35px);}
+/* header: keep logo at natural 24px left, but match the content's 59px on the right (EN aligns) */
+.container.nav{padding-right:calc(24px + 35px);}
+@media(max-width:560px){
+  .container:not(.nav){padding-left:24px;padding-right:24px;}
+  .container.nav{padding-right:24px;}
+}
+
+/* ---------- Headings ---------- */
+h1,h2,h3{font-family:var(--font-head);font-weight:600;letter-spacing:.02em;}
+.section-title{
+  font-family:var(--font-head);
+  text-align:center;font-size:1.6rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px;
+}
+.display{font-family:var(--font-display);font-size:2.6rem;font-weight:600;letter-spacing:.02em;}
+/* "Get In Touch with [JOY]" title — logo recoloured via CSS mask */
+.gt-title{font-family:var(--font-head);text-align:center;font-size:1.7rem;font-weight:600;
+  letter-spacing:.05em;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;}
+/* logo 5x larger (36px -> 180px); negative margins absorb the extra height
+   so the title row's layout stays constant. The PNG has transparent padding,
+   so the visible glyph grows without overlapping the text. */
+.gt-title img{height:180px;width:auto;margin:-72px 0;}
+.subtle{color:var(--muted);}
+
+/* =========================================================
+   HEADER / NAV
+   ========================================================= */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:var(--taupe);
+  transition:background .3s;
+}
+.site-header.olive{background:var(--olive);}
+/* homepage: transparent header floating over the hero */
+.site-header.transparent{position:absolute;top:0;left:0;right:0;z-index:60;background:transparent;}
+/* FIXED MENU (default ON — Appearance → Customize → Fonts / 字型 → "Fixed top menu"):
+   solid olive bar as in the 261125 design, stays at the top while scrolling.
+   Switch it off and the old transparent-over-hero header comes back. */
+body.sticky-header .site-header,
+body.sticky-header .site-header.transparent{
+  position:sticky;top:0;left:auto;right:auto;z-index:60;
+  background:var(--olive);
+  box-shadow:0 1px 0 rgba(0,0,0,.06);
+}
+body.admin-bar.sticky-header .site-header{top:32px;}
+@media(max-width:782px){ body.admin-bar.sticky-header .site-header{top:46px;} }
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  height:var(--header-h);
+}
+.logo{display:flex;align-items:center;}
+/* logo enlarged; overflows the 76px bar but keeps the bar height unchanged */
+.logo img{height:192px;width:auto;position:relative;z-index:1;}
+.nav-links{display:flex;align-items:center;gap:38px;list-style:none;margin-left:auto;} /* push menu right */
+.nav-links a{
+  color:#fff;font-family:var(--font-ui);font-weight:200;font-size:1rem;letter-spacing:.06em;
+  padding-bottom:4px;position:relative;opacity:1;
+  border-bottom:1px solid transparent;transition:opacity .25s,border-color .25s;
+}
+.nav-links a:hover{opacity:.7;border-bottom-color:#fff;} /* underline follows the hovered item */
+.nav-links a:focus,.nav-links a:active{border-bottom-color:#fff;} /* mobile/touch: underline the tapped item */
+.nav-links a.active{border-bottom-color:#fff;}
+/* while hovering the menu, the underline leaves the active item and follows the mouse */
+.nav-links:hover a.active:not(:hover){border-bottom-color:transparent;}
+.lang{display:flex;gap:16px;align-items:center;}
+.lang button{
+  background:none;border:none;color:#fff;cursor:pointer;
+  font-family:var(--font-ui);font-weight:200;font-size:.95rem;opacity:1;transition:opacity .2s;
+}
+.lang button:hover{opacity:.75;}
+.lang button.active{font-weight:700;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;
+  font-size:1.6rem;color:#fff;}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn{
+  display:inline-block;background:var(--clay);color:#fff;
+  padding:9px 22px;border:none;border-radius:4px;cursor:pointer;
+  font-family:inherit;font-size:.95rem;letter-spacing:.04em;
+  transition:background .25s,transform .25s;
+}
+.btn:hover{background:var(--clay-dark);transform:translateY(-2px);} /* hover 變色 */
+
+/* =========================================================
+   PLACEHOLDER IMAGE BOXES  (swap with <img> later)
+   ========================================================= */
+.ph{
+  background:linear-gradient(135deg,#d8d0c4,#c3b8a8);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff8;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+  position:relative;overflow:hidden;
+}
+.ph::after{content:attr(data-label);}
+.ph.video{background:#0d0d0d;color:#bbb;}
+/* real images that fill their box */
+.cover{width:100%;height:100%;object-fit:cover;display:block;}
+.hero .slide img{width:100%;height:100%;object-fit:cover;}
+
+/* =========================================================
+   HERO  (Home slider + page heroes)
+   ========================================================= */
+.hero{position:relative;width:100%;aspect-ratio:16/9;max-height:88vh;min-height:460px;overflow:hidden;}
+.hero .slide{
+  position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease);
+}
+.hero .slide.active{opacity:1;}
+.hero .ph{height:100%;}
+.hero-dots{
+  position:absolute;left:32px;bottom:26px;display:flex;gap:12px;z-index:5;
+}
+.hero-dots button{
+  width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;
+  background:transparent;cursor:pointer;padding:0;transition:background .25s;
+}
+.hero-dots button.active{background:#fff;}
+/* fixed headline + subtitle overlay, anchored bottom-left, aligned to the container */
+.hero-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;
+  justify-content:flex-end;text-align:left;color:#fff;pointer-events:none;padding-bottom:64px;}
+.hero-overlay .container{width:100%;}
+.hero-overlay h1{font-family:var(--font-display);font-size:3rem;font-weight:600;letter-spacing:.04em;
+  line-height:1.08;text-shadow:0 2px 22px rgba(0,0,0,.4);}
+.hero-overlay p{font-size:1.15rem;margin-top:0;letter-spacing:.08em;text-shadow:0 2px 14px rgba(0,0,0,.4);}
+
+/* page hero (Portfolio / Project / About) — same 16:9 ratio as the home hero */
+.page-hero{width:100%;aspect-ratio:16/9;max-height:88vh;min-height:460px;position:relative;overflow:hidden;}
+.page-hero-title{
+  text-align:center;color:#fff;display:flex;align-items:center;
+  justify-content:center;height:100%;
+}
+
+/* =========================================================
+   SECTIONS / LAYOUT
+   ========================================================= */
+section{padding:64px 0;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.split .ph{aspect-ratio:16/10;width:100%;border-radius:2px;}
+.eyebrow{font-size:1.15rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:16px;}
+.lead{color:var(--muted);margin-bottom:22px;}
+
+/* project detail gallery grid (6) */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.gallery .zoom{border-radius:2px;}
+.gallery .zoom .ph,.gallery .zoom img{aspect-ratio:4/3;width:100%;height:auto;
+  object-fit:cover;cursor:pointer;display:block;}
+
+/* zoom-on-hover (moonway style) */
+.zoom{overflow:hidden;border-radius:2px;}
+.zoom .ph,.zoom img{transition:transform .5s var(--ease);}
+.zoom:hover .ph,.zoom:hover img{transform:scale(1.08);}   /* hover zoom in（框固定，圖放大）*/
+
+/* portfolio parent grid (framed cards) */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.proj-card{
+  border:1px solid var(--line);padding:26px;text-align:center;
+  transition:border-color .3s,background .3s;cursor:pointer;
+}
+/* (no hover colour change on project cards) */
+.proj-card .card-img{aspect-ratio:1/1;margin-bottom:18px;overflow:hidden;}
+.proj-card .card-img .ph,.proj-card .card-img img{width:100%;height:100%;
+  object-fit:cover;object-position:left center;transition:transform .5s var(--ease);}
+.proj-card:hover .card-img .ph,.proj-card:hover .card-img img{transform:scale(1.08);}
+.proj-card h3{font-size:1.4rem;font-weight:600;}
+
+/* ---- hover colour effect — ONLY on the homepage "Discover MORE" tile (grey) ---- */
+.discover-more .zoom{position:relative;}
+.discover-more .zoom::after{
+  content:"";position:absolute;inset:0;background:#5d5d57;
+  opacity:.45;transition:opacity .4s var(--ease);pointer-events:none;z-index:1;}
+.discover-more:hover .zoom::after{opacity:0;}   /* grey tint by default, clears on hover */
+/* round chevron button on the overlay — fades out together with the tint on hover */
+.discover-more .dm-arrow{
+  position:absolute;right:16px;bottom:16px;z-index:2;
+  width:50px;height:50px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(42,38,33,.72);color:#fff;
+  font-family:var(--font-ui);font-size:1.7rem;line-height:1;font-weight:300;
+  padding-left:3px;              /* optical-centre the chevron */
+  opacity:1;transition:opacity .4s var(--ease);pointer-events:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.28);
+}
+.discover-more:hover .dm-arrow{opacity:0;}
+
+/* latest projects (home) */
+.latest{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.latest .ph{aspect-ratio:1/1;margin-bottom:10px;}
+.latest .zoom{aspect-ratio:1/1;margin-bottom:10px;}
+.latest .zoom img{width:100%;height:100%;object-fit:cover;object-position:left center;}
+.latest figcaption{font-weight:600;text-align:center;}
+
+/* =========================================================
+   CONTACT FORM
+   ========================================================= */
+.contact-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;}
+.contact-info p{margin-bottom:6px;}
+.contact-info .info-block{margin-bottom:32px;}
+.contact-info h4{font-family:var(--font-head);font-size:.95rem;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:10px;font-weight:600;}
+.contact-info a{border-bottom:1px solid transparent;transition:border-color .2s;}
+.contact-info a:hover{border-color:var(--text);}
+.info-socials{display:flex;gap:18px;margin-top:4px;}
+.info-socials a{transition:transform .2s;}
+.info-socials a:hover{transform:translateY(-2px);}
+.info-socials svg{width:22px;height:22px;fill:none;stroke:var(--text);stroke-width:1.5;}
+.contact-form{border:1px solid var(--line);padding:34px;}
+.field{margin-bottom:20px;}
+.field label{display:block;font-weight:600;margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.92rem;}
+.field input,.field textarea{
+  width:100%;border:none;background:#fff;padding:12px 14px;
+  font-family:inherit;font-size:1rem;border-radius:2px;
+}
+.field textarea{min-height:150px;resize:vertical;}
+.contact-form .btn{margin-top:6px;}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer{background:var(--dark);color:var(--cream);text-align:center;padding:46px 0 40px;
+  font-family:var(--font-ui);font-weight:100;}
+/* pointer-events:none — the oversized logo overflows downward; without this it
+   sits on top of the footer links and swallows their clicks. */
+.site-footer .logo{justify-content:center;margin-left:0;margin-bottom:20px;pointer-events:none;}
+/* footer logo (5x); negative margins keep the footer layout constant */
+.site-footer .logo img{height:370px;margin:-148px 0;}
+.footer-links{display:flex;gap:14px;justify-content:center;color:var(--cream);letter-spacing:.1em;margin-bottom:26px;position:relative;z-index:2;}
+.footer-links a{transition:color .25s;}
+.footer-links a:hover{color:#fff;}
+/* bottom row: line —— icons —— line */
+.footer-bottom{display:flex;align-items:center;gap:30px;}
+.footer-bottom .rule{flex:1;height:1px;background:rgba(255,255,255,.4);}
+.socials{display:flex;gap:34px;align-items:center;}
+.socials a{display:flex;align-items:center;justify-content:center;transition:transform .25s,opacity .25s;opacity:.85;}
+.socials a:hover{transform:translateY(-3px);opacity:1;}
+.socials svg{width:21px;height:21px;fill:none;stroke:#e9e4dc;stroke-width:1.6;}
+.socials img{width:27px;height:27px;display:block;}
+
+/* =========================================================
+   WHATSAPP FLOAT BUTTON
+   ========================================================= */
+.wa-float{
+  position:fixed;right:22px;bottom:22px;z-index:80;
+  width:60px;height:60px;display:block;
+  transition:transform .25s;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.28));
+}
+.wa-float:hover{transform:scale(1.1);}
+.wa-float img{width:100%;height:100%;}
+
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+.lightbox{
+  position:fixed;inset:0;z-index:100;background:rgba(20,18,16,.75);
+  display:none;align-items:center;justify-content:center;padding:5vw;
+}
+.lightbox.open{display:flex;}
+.lightbox .ph{max-width:90vw;max-height:88vh;width:auto;aspect-ratio:4/3;border-radius:3px;}
+.lightbox img{max-width:90vw;max-height:88vh;width:auto;height:auto;
+  object-fit:contain;border-radius:3px;}
+.lightbox .close{position:absolute;top:24px;right:32px;color:#fff;
+  font-size:2.2rem;cursor:pointer;background:none;border:none;line-height:1;z-index:2;}
+/* prev / next arrows */
+.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(0,0,0,.35);color:#fff;border:none;cursor:pointer;
+  width:52px;height:52px;border-radius:50%;font-size:1.8rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:2;}
+.lightbox .lb-nav:hover{background:rgba(0,0,0,.6);}
+.lightbox .lb-prev{left:24px;}
+.lightbox .lb-next{right:24px;}
+
+/* =========================================================
+   FADE-IN ON SCROLL (mae-design style)
+   ========================================================= */
+/* Hidden ONLY when JS is active (html.js). Without JS the content shows. */
+html.js .reveal{opacity:0;transform:translateY(30px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease);}
+html.js .reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.15s;}
+.reveal.d2{transition-delay:.3s;}
+.reveal.d3{transition-delay:.45s;}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media(max-width:900px){
+  /* full-screen overlay menu on mobile */
+  .nav-links{
+    position:fixed;inset:0;height:100vh;width:100%;margin:0;background:var(--olive);
+    flex-direction:column;justify-content:center;align-items:center;gap:0;padding:0;display:none;z-index:55;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links li{width:100%;text-align:center;padding:16px 0;}
+  /* language switcher sits under the menu items on mobile */
+  .nav-links .lang{justify-content:center;margin:6px 0 4px;}
+  /* keep logo + hamburger above the full-screen menu overlay */
+  .hamburger{display:block;position:relative;z-index:60;}
+  .logo{position:relative;z-index:60;}
+  .split,.contact-wrap{grid-template-columns:1fr;gap:28px;}
+  .gallery,.proj-grid{grid-template-columns:repeat(2,1fr);}
+  .latest{grid-template-columns:repeat(2,1fr);}
+  .display{font-size:1.8rem;}
+}
+@media(max-width:560px){
+  .gallery,.proj-grid,.latest{grid-template-columns:1fr;}
+  .section-title{font-size:1.3rem;}
+  section{padding:44px 0;}
+  .hero{height:48vh;min-height:320px;}
+  /* smaller hero text + tighter spacing on phones */
+  .hero-overlay h1{font-size:1.7rem;}
+  .hero-overlay p{font-size:.9rem;margin-top:2px;}
+  /* lift the hero text higher — keeps it close to the headline and away from the slider dots (all pages) */
+  .hero-overlay{padding-bottom:72px;}
+  /* align logo with the hero text: pull the logo left (nudged right 5px to sit exactly
+     on the headline's left edge; text stays at 24px) */
+  .logo img{margin-left:-30px;}
+  /* footer logo smaller on phones (was 296 -> now ~10% smaller) */
+  .site-footer .logo img{height:266px;margin:-106px 0;}
+  /* WhatsApp float smaller on phones (was 54 -> now ~10% smaller) */
+  .wa-float{width:48px;height:48px;}
+}
+
+/* =========================================================
+   HOMEPAGE VIDEO EMBED (Philosophy section)
+   Shows only when a video link is set; the box keeps 16:9.
+   ========================================================= */
+.video-embed{position:relative;overflow:hidden;border-radius:3px;background:#000;}
+.video-embed iframe,.video-embed video,.video-embed object,.video-embed embed{
+  position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+}
+
+/* =========================================================
+   CONTACT PAGE — enquiries over the hero + map in the info column
+   ========================================================= */
+.hero-overlay h1.enq-hero-title{font-size:2rem;letter-spacing:.06em;margin-bottom:8px;}
+.page-hero .enq-hero-desc{margin:0 0 12px;max-width:540px;opacity:.92;line-height:1.5;}
+.page-hero .contact-hero-line{margin:3px 0;font-size:1rem;}
+.page-hero .contact-hero-line span{opacity:.8;margin-right:10px;}
+.page-hero .contact-hero-line a{color:#fff;border-bottom:1px solid rgba(255,255,255,.5);}
+.contact-info #joy-map{width:100%;aspect-ratio:4/3;margin-top:8px;border-radius:4px;overflow:hidden;}
+@media(max-width:560px){ .hero-overlay h1.enq-hero-title{font-size:1.5rem;} .page-hero .contact-hero-line{font-size:.9rem;} }
+
+/* =========================================================
+   INSIGHTS (list + article) — from 261125 XD design
+   ========================================================= */
+.hero-overlay h1.ins-hero-title{font-family:var(--font-head);font-weight:600;font-size:clamp(2rem,4.7vw,5.625rem);letter-spacing:.1em;text-transform:uppercase;line-height:1.2;color:var(--cream);}
+
+/* olive tab bar */
+.ins-tabs{background:var(--olive);}
+.ins-tabs-in{display:grid;max-width:1920px;margin:0 auto;text-align:center;padding:clamp(14px,2.2vw,30px) 0;}
+.ins-tab{font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:300;font-size:clamp(1.1rem,2.6vw,3.125rem);letter-spacing:.1em;line-height:1.5;color:var(--stone);transition:color .25s;}
+.ins-tab:hover,.ins-tab.active{color:var(--cream);}
+
+/* panels */
+.ins-panel{display:none;padding:clamp(40px,5vw,96px) 0 clamp(50px,7vw,130px);}
+.ins-panel.active{display:block;}
+.ins-wrap{max-width:1520px;margin:0 auto;padding:0 clamp(20px,2.1vw,40px);}
+.ins-sec-title{display:flex;align-items:center;gap:clamp(14px,2vw,30px);justify-content:center;margin-bottom:clamp(36px,5vw,90px);
+  font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:700;font-size:clamp(1.1rem,1.56vw,1.875rem);letter-spacing:.5em;text-indent:.5em;color:var(--dark);}
+.ins-sec-title::before,.ins-sec-title::after{content:"";flex:1;height:1px;background:var(--dark);opacity:.6;}
+.ins-empty{text-align:center;}
+
+/* article card: image left, text right */
+.ins-card{display:grid;grid-template-columns:687fr 720fr;gap:clamp(20px,2.4vw,33px);align-items:start;margin-bottom:clamp(40px,5vw,90px);}
+.ins-card-img{display:block;aspect-ratio:1/1;overflow:hidden;}
+.ins-card-img img,.ins-card-img .ph{width:100%;height:100%;object-fit:cover;}
+.ins-card-title{font-family:var(--font-card);font-weight:600;font-size:clamp(1.4rem,2.8vw,3.375rem);line-height:1.43;letter-spacing:0;color:var(--dark);}
+.ins-card-text hr{border:0;border-top:1px solid var(--dark);margin:clamp(14px,1.7vw,26px) 0;opacity:.7;}
+.ins-card-sum{font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:300;font-size:clamp(.95rem,1.56vw,1.875rem);line-height:1.37;color:var(--dark);}
+.ins-more{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(16px,2vw,36px);font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:700;
+  font-size:clamp(.85rem,1.25vw,1.5rem);letter-spacing:.4em;color:var(--dark);}
+.ins-more i{display:block;position:relative;width:clamp(50px,5vw,96px);height:1px;background:var(--dark);transition:width .3s var(--ease);}
+.ins-more i::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid var(--dark);border-right:1px solid var(--dark);transform:rotate(45deg);}
+.ins-more:hover i{width:calc(clamp(50px,5vw,96px) + 16px);}
+
+/* article page */
+.ins-single{background:var(--cream);}
+.ins-head{max-width:1280px;margin:0 auto;padding:clamp(40px,5.2vw,100px) 24px 0;text-align:center;}
+.ins-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.5rem,2.8vw,3.375rem);line-height:1.43;letter-spacing:0;color:var(--dark);}
+.ins-date{margin-top:clamp(14px,1.6vw,30px);font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:700;font-size:clamp(.9rem,1.56vw,1.875rem);letter-spacing:.1em;color:var(--dark);}
+.ins-banner{margin-top:clamp(30px,4.2vw,80px);}
+.ins-banner img{width:100%;aspect-ratio:1920/382;object-fit:cover;}
+.ins-body-bg{background:var(--cream);padding:clamp(36px,4.5vw,84px) 24px clamp(40px,5vw,100px);}
+.ins-body{max-width:1280px;margin:0 auto;font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:300;font-size:clamp(1rem,1.46vw,1.75rem);line-height:1.46;color:var(--dark);}
+.ins-body>div>p:first-child{font-weight:500;}
+.ins-body p{margin:0 0 1.3em;}
+.ins-body h2,.ins-body h3{font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:700;font-size:1em;line-height:1.46;letter-spacing:0;margin:1.8em 0 .6em;}
+.ins-body img{width:100%;height:auto;display:block;}
+.ins-body figure{margin:0 0 1.6em;}
+.ins-body .wp-block-gallery,.ins-body .gallery{display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,16px);margin:0 0 1.6em;}
+.ins-body .wp-block-gallery figure,.ins-body .gallery .gallery-item{flex:1 1 calc(50% - 16px);margin:0;}
+.ins-body .wp-block-columns{display:flex;gap:clamp(8px,1vw,16px);margin-bottom:1.6em;}
+.ins-body .wp-block-column{flex:1;}
+.ins-body ul,.ins-body ol{margin:0 0 1.3em 1.4em;}
+.ins-back{max-width:1280px;margin:clamp(20px,3vw,50px) auto 0;font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:700;letter-spacing:.3em;font-size:clamp(.8rem,1.1vw,1.25rem);color:var(--dark);}
+.ins-back a{border-bottom:1px solid var(--dark);padding-bottom:3px;}
+
+/* show EN or 中文 body depending on the language toggle */
+html[lang="zh"] .l-en{display:none;}
+html:not([lang="zh"]) .l-zh{display:none;}
+
+/* featured sections (related projects / articles) */
+.featured-sec{background:var(--cream);}
+.featured-sec .section-title{margin-bottom:34px;}
+.featured-sec .latest a{display:block;}
+
+@media(max-width:900px){
+  .ins-card{grid-template-columns:1fr;}
+}
+
+/* =========================================================
+   SINGLE PROJECT — from 261125 XD design
+   ========================================================= */
+.pj-head{background:var(--cream);padding:clamp(40px,5vw,96px) 24px 0;}
+.pj-head-in{max-width:1162px;margin:0 auto;text-align:center;color:var(--dark);}
+.pj-name{font-family:var(--font-head);font-weight:700;font-size:clamp(1.6rem,2.4vw,2.875rem);letter-spacing:.1em;line-height:1.24;text-transform:none;}
+.pj-sub{font-family:var(--font-body);font-weight:100;font-size:clamp(1rem,1.67vw,2rem);letter-spacing:.1em;line-height:1.8;margin-top:6px;}
+.pj-quote{font-family:var(--font-body);font-weight:100;font-size:clamp(.95rem,1.46vw,1.75rem);letter-spacing:.04em;line-height:1.5;margin-top:clamp(10px,1.2vw,22px);font-style:italic;}
+.pj-vision{background:var(--cream);padding:clamp(36px,4.5vw,88px) 24px 0;text-align:center;}
+.pj-vision-in{max-width:1280px;margin:0 auto;color:var(--dark);}
+.pj-vh{font-family:var(--font-head);font-weight:600;font-size:clamp(1.2rem,1.9vw,2.25rem);letter-spacing:.1em;line-height:1.3;margin-bottom:clamp(14px,1.6vw,30px);}
+.pj-vtext{font-family:var(--font-body);font-weight:100;font-size:clamp(1rem,1.46vw,1.75rem);line-height:1.32;letter-spacing:0;color:var(--dark);}
+body .pj-vision + .pj-rows,body .pj-vision ~ .pj-rows{margin-top:0;}
+.pj-rows{background:var(--cream);padding:clamp(36px,4.2vw,80px) 24px clamp(50px,6vw,110px);}
+.pj-rows-in{max-width:1280px;margin:0 auto;}
+.pj-row{display:grid;gap:clamp(8px,1.4vw,20px);margin-bottom:clamp(8px,1.4vw,20px);}
+.pj-cols-1{grid-template-columns:1fr;}
+.pj-cols-2{grid-template-columns:repeat(2,1fr);}
+.pj-cols-3{grid-template-columns:repeat(3,1fr);}
+.pj-cols-1 .zoom{aspect-ratio:16/9;}
+.pj-cols-2 .zoom{aspect-ratio:630/473;}
+.pj-cols-3 .zoom{aspect-ratio:1/1;}
+.pj-row .zoom img{width:100%;height:100%;object-fit:cover;cursor:pointer;}
+@media(max-width:560px){ .pj-cols-3{grid-template-columns:1fr 1fr;} .pj-cols-3 .zoom:last-child:nth-child(odd){grid-column:1/-1;} }
+
+/* =========================================================
+   FAQ (home) — from 261125 XD design
+   ========================================================= */
+.faq-sec{background:var(--cream);padding-bottom:clamp(50px,6vw,110px);}
+.faq-sec .section-title{font-weight:600;letter-spacing:.1em;margin-bottom:clamp(20px,2.4vw,44px);}
+.faq-list{max-width:1776px;margin:0 auto;}
+.faq-item{border-top:1px solid var(--dark);}
+.faq-item:last-child{border-bottom:1px solid var(--dark);}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:clamp(52px,4.5vw,86px);padding:0 clamp(14px,1.1vw,21px);
+  font-family:var(--font-head);font-weight:600;font-size:clamp(.95rem,1.46vw,1.75rem);letter-spacing:.1em;color:var(--dark);transition:background .25s;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item[open] summary{background:var(--sand);}
+.faq-item summary i{flex:none;position:relative;width:18px;height:18px;}
+.faq-item summary i::before,.faq-item summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--dark);transition:transform .3s var(--ease);}
+.faq-item summary i::after{transform:rotate(90deg);}   /* closed: "+" style chevron substitute */
+.faq-item[open] summary i::after{transform:rotate(0);} /* open: "—" */
+.faq-item p{font-family:var(--font-body);font-weight:100;font-size:clamp(.95rem,1.46vw,1.75rem);line-height:1.25;color:var(--dark);
+  padding:clamp(14px,1.6vw,28px) clamp(14px,1.1vw,21px) clamp(20px,2.4vw,44px);background:var(--sand);}
+
+/* =========================================================
+   PHASE 5 — interlinks + motion (reuses the site's existing ease / reveal)
+   ========================================================= */
+.pj-nav{background:var(--cream);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;max-width:1280px;margin:0 auto;padding:0 24px clamp(40px,4vw,70px);
+  font-family:var(--font-ui);font-weight:200;letter-spacing:.2em;font-size:clamp(.8rem,1.1vw,1.1rem);color:var(--dark);}
+.pj-nav .pj-next{text-align:right;}
+.pj-nav a{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .25s,opacity .25s;}
+.pj-nav a:hover{border-bottom-color:var(--dark);}
+.pj-nav .pj-all{border-bottom-color:var(--dark);}
+/* topic panel fade-in when switching tabs */
+.ins-panel.active{animation:joyFade .5s var(--ease);}
+.ins-tab{position:relative;}
+.ins-tab::after{content:"";position:absolute;left:50%;bottom:-6px;width:0;height:1px;background:var(--cream);transition:width .3s var(--ease),left .3s var(--ease);}
+.ins-tab.active::after,.ins-tab:hover::after{width:40px;left:calc(50% - 20px);}
+/* FAQ answer slides in */
+.faq-item[open] p{animation:joyFade .4s var(--ease);}
+@keyframes joyFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.ins-card-title a{transition:opacity .25s;} .ins-card-title a:hover{opacity:.65;}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  html.js .reveal{opacity:1;transform:none;transition:none;}
+  .ins-panel.active,.faq-item[open] p{animation:none;}
+}
+
+/* footer: 400px tall on desktop as in the XD design, content centred */
+@media(min-width:1200px){
+  .site-footer{min-height:400px;display:flex;align-items:center;}
+  .site-footer>.container{width:100%;}
+}
+
+/* section headings added in the 261125 design: Syne SemiBold 38 / spacing 3.8 (FAQ + featured sections) */
+.faq-sec .section-title,.featured-sec .section-title{font-size:clamp(1.3rem,1.98vw,2.375rem);letter-spacing:.1em;line-height:1.2;}
+
+/* =========================================================
+   HOME — type sizes from the 261125 XD design (home only, scales down with the viewport)
+   ========================================================= */
+body.home .hero-overlay h1{font-family:var(--font-head);font-weight:600;font-size:clamp(1.8rem,2.6vw,3.125rem);letter-spacing:.1em;line-height:1.6;color:var(--cream);}
+body.home .hero-overlay p{font-size:clamp(1rem,1.3vw,1.5rem);}
+body.home .hero-dots{left:max(24px,calc(50% - 890px));bottom:clamp(20px,2.4vw,50px);gap:clamp(10px,1.1vw,20px);}
+body.home .hero-dots button{width:clamp(16px,1.56vw,30px);height:clamp(16px,1.56vw,30px);}
+body.home .eyebrow{font-family:var(--font-head);font-weight:600;font-size:clamp(1.4rem,2.6vw,3.125rem);letter-spacing:.1em;line-height:1.2;text-transform:uppercase;color:var(--dark);margin-bottom:clamp(12px,1.6vw,30px);}
+body.home .lead{font-family:var(--font-body);font-weight:100;font-size:clamp(1.05rem,1.98vw,2.375rem);line-height:1.26;letter-spacing:0;color:var(--dark);margin-bottom:clamp(20px,2.2vw,42px);}
+body.home .btn{font-family:var(--font-ui);font-weight:500;font-size:clamp(1rem,1.67vw,2rem);letter-spacing:.05em;line-height:1.5;padding:.15em .55em;border-radius:0;color:var(--cream);background:var(--clay);}
+body.home .btn:hover{background:var(--clay-dark);}
+body.home .hero + section .btn{background:var(--olive);}
+body.home .hero + section .btn:hover{background:#68664f;}
+body.home .section-title{font-size:clamp(1.3rem,1.98vw,2.375rem);letter-spacing:.1em;line-height:1.2;color:var(--dark);margin-bottom:clamp(20px,2.4vw,44px);}
+.latest figcaption{font-family:var(--font-card);font-weight:600;font-size:clamp(1rem,1.67vw,2rem);letter-spacing:.1em;line-height:1.2;color:var(--dark);margin-top:clamp(8px,.8vw,16px);}
+body.home .hero-overlay{padding-bottom:clamp(72px,6.8vw,130px);}
+@media(max-width:560px){ body.home .hero-overlay{padding-bottom:72px;} }
+
+/* Insights pager: « ‹ 1 2 3 › » — current page = dark circle */
+.ins-pager{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2.4vw,46px);margin-top:clamp(10px,2vw,40px);}
+.ins-pager button{background:none;border:0;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:clamp(1.1rem,1.56vw,1.875rem);color:var(--dark);
+  width:clamp(38px,3.1vw,60px);height:clamp(38px,3.1vw,60px);border-radius:50%;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:background .25s,color .25s,opacity .25s;}
+.ins-pager button.num:hover{background:rgba(59,54,50,.1);}
+.ins-pager button.num.current{background:var(--dark);color:var(--cream);cursor:default;}
+.ins-pager button.arrow{font-size:clamp(1.4rem,2vw,2.4rem);}
+.ins-pager button:disabled{color:var(--stone);cursor:default;}
+.ins-pager button.arrow:not(:disabled):hover{opacity:.6;}
+
+/* Insights tab bar sticks under the fixed menu while scrolling (as in the review page) */
+.ins-tabs{position:sticky;top:0;z-index:40;}
+body.sticky-header .ins-tabs{top:var(--header-h);}
+body.admin-bar .ins-tabs{top:32px;}
+body.admin-bar.sticky-header .ins-tabs{top:calc(var(--header-h) + 32px);}
+@media(max-width:782px){ body.admin-bar .ins-tabs{top:46px;} body.admin-bar.sticky-header .ins-tabs{top:calc(var(--header-h) + 46px);} }
+
+/* photo rows inside an Insight article */
+.ins-photos{margin:1.6em 0 1.8em;}
+.ins-photos .pj-row{margin-bottom:clamp(8px,1.4vw,20px);}
+.ins-body .ins-photos img{height:100%;}
+
+/* ===== TEXT ROW SPACING — measured from the XD "Child V1" screen (1920 wide) =====
+   body text 28px / line 41 (=1.464); text → photo gap ≈ 52; photo → sub-heading gap 50;
+   sub-heading box touches its paragraph (49 + 130 boxes, Y1782 → Y1831). */
+.ins-body{line-height:1.4643;}
+.ins-body p{margin:0 0 1em;}
+.ins-body h2,.ins-body h3{line-height:1.4643;margin:1.8em 0 .1em;}
+.ins-body>div>:first-child{margin-top:0;}
+.ins-photos{margin:2em 0 1.8em;}
+.ins-photos .pj-row{margin-bottom:clamp(8px,1.4vw,20px);}
+.ins-photos .pj-row:last-child{margin-bottom:0;}
+.ins-body p + .ins-photos{margin-top:2em;}
+/* date sits close under the title: title line 77, gap to date ≈ 17 at 1920 */
+.ins-date{line-height:1.233;margin-top:.57em;}
+/* FAQ question uses the XD 37px line, not the inherited 1.7 */
+.faq-item summary{line-height:1.32;}
+.eyebrow,.section-title,.pj-vh{line-height:1.25;}
+
+/* article footer: rule + "全部文章 … 下一篇文章" */
+.ins-foot{max-width:1280px;margin:clamp(30px,3.6vw,70px) auto 0;border-top:1px solid var(--dark);padding-top:clamp(18px,2vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.ins-foot a{font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:700;font-size:clamp(.9rem,1.25vw,1.5rem);letter-spacing:.05em;color:var(--dark);
+  border-bottom:2px solid var(--dark);padding-bottom:2px;line-height:1.3;transition:opacity .25s;}
+.ins-foot a:hover{opacity:.6;}
+.ins-foot .ins-next{margin-left:auto;}
+
+/* banner under the FAQ: 1776 x 405 in the XD design */
+.faq-banner{background:var(--cream);padding:0 0 clamp(50px,6vw,110px);}
+.faq-banner .zoom{aspect-ratio:1776/405;}
+.faq-banner .zoom img{width:100%;height:100%;object-fit:cover;}
+/* FAQ icons: closed = chevron ˅, open = dash — (XD) */
+.faq-item summary i{width:22px;height:22px;}
+.faq-item summary i::before{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);transform:rotate(45deg);height:12px;background:none;right:auto;transition:opacity .2s;}
+.faq-item summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--dark);transform:none;opacity:0;transition:opacity .2s;}
+.faq-item[open] summary i::before{opacity:0;}
+.faq-item[open] summary i::after{opacity:1;transform:none;}
+
+/* FAQ: only the open question row is shaded; the answer sits on the page colour (XD) */
+.faq-item p{background:none;padding:clamp(12px,1.2vw,22px) 0 clamp(18px,2vw,36px);}
+
+/* Simplified Chinese (簡): a staff-written 簡體 article body replaces the Traditional one */
+.l-sc{display:none;}
+html[data-script="sc"] .l-sc{display:block;}
+html[data-script="sc"] .has-sc{display:none;}
+html[data-script="sc"] .l-en{display:none;}
+
+/* language switch 繁 簡 EN: same box + font for every button so the three sit on one line */
+.lang{align-items:center;gap:14px;line-height:1;}
+.lang button{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0;line-height:1;font-size:.95rem;font-family:var(--font-ui),'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;}
+
+/* ===== Mobile (Phase 7) ===== */
+@media(max-width:900px){
+  .faq-banner .zoom{aspect-ratio:16/9;}
+  .footer-links{flex-wrap:wrap;gap:8px 18px;padding:0 16px;font-size:.9rem;}
+  .footer-links a{white-space:nowrap;}
+}
+@media(max-width:900px){
+  /* full-screen menu: comfortable tap targets for 繁 簡 EN */
+  .nav-links .lang{gap:6px;}
+  .nav-links .lang button{min-width:48px;height:44px;font-size:1.05rem;}
+  .faq-item summary{padding-right:8px;}
+}
+@media(max-width:560px){
+  .faq-banner{padding-bottom:48px;}
+  .ins-foot{gap:12px;}
+}
