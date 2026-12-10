@@ -430,7 +430,8 @@ html.js .reveal.in{opacity:1;transform:none;}
 .ins-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.5rem,2.8vw,3.375rem);line-height:1.43;letter-spacing:0;color:var(--dark);}
 .ins-date{margin-top:clamp(14px,1.6vw,30px);font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:700;font-size:clamp(.9rem,1.56vw,1.875rem);letter-spacing:.1em;color:var(--dark);}
 .ins-banner{margin-top:clamp(30px,4.2vw,80px);}
-.ins-banner img{width:100%;aspect-ratio:1920/382;object-fit:cover;}
+.ins-banner img{width:100%;aspect-ratio:1920/611;object-fit:cover;object-position:50% 72%;}   /* XD: 1920 x 611 */
+@media(max-width:900px){.ins-banner img{aspect-ratio:16/10;object-position:50% 60%;}}
 .ins-body-bg{background:var(--cream);padding:clamp(36px,4.5vw,84px) 24px clamp(40px,5vw,100px);}
 .ins-body{max-width:1280px;margin:0 auto;font-family:'Noto Sans TC',var(--font-body),sans-serif;font-weight:300;font-size:clamp(1rem,1.46vw,1.75rem);line-height:1.46;color:var(--dark);}
 .ins-body>div>p:first-child{font-weight:500;}
@@ -606,11 +607,13 @@ body.admin-bar.sticky-header .ins-tabs{top:calc(var(--header-h) + 32px);}
 .faq-banner .zoom{aspect-ratio:1776/405;}
 .faq-banner .zoom img{width:100%;height:100%;object-fit:cover;}
 /* FAQ icons: closed = chevron ˅, open = dash — (XD) */
+/* two half-bars: closed = chevron ˅, open = dash —, morphing between the two */
 .faq-item summary i{width:22px;height:22px;}
-.faq-item summary i::before{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);transform:rotate(45deg);height:12px;background:none;right:auto;transition:opacity .2s;}
-.faq-item summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--dark);transform:none;opacity:0;transition:opacity .2s;}
-.faq-item[open] summary i::before{opacity:0;}
-.faq-item[open] summary i::after{opacity:1;transform:none;}
+.faq-item summary i::before,.faq-item summary i::after{content:"";position:absolute;top:10px;width:9px;height:2px;border-radius:1px;background:var(--dark);transition:transform .5s var(--ease);}
+.faq-item summary i::before{left:2px;right:auto;transform-origin:100% 50%;transform:translateY(3px) rotate(45deg);}
+.faq-item summary i::after{left:11px;right:auto;transform-origin:0 50%;transform:translateY(3px) rotate(-45deg);}
+.faq-item[open] summary i::before,.faq-item[open] summary i::after{transform:translateY(0) rotate(0deg);}
+@media(prefers-reduced-motion:reduce){.faq-item summary i::before,.faq-item summary i::after{transition:none;}}
 
 /* FAQ: only the open question row is shaded; the answer sits on the page colour (XD) */
 .faq-item p{background:none;padding:clamp(12px,1.2vw,22px) 0 clamp(18px,2vw,36px);}
