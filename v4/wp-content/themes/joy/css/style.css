@@ -782,3 +782,40 @@ html[data-script="sc"] .l-en{display:none;}
   .ab-tilesrow{grid-template-columns:1fr 1fr;gap:16px;}
   .ab-more strong{margin-top:10px;font-size:.85rem;}
 }
+
+/* About D3: match the XD type styles */
+.ab h2.ab-title{letter-spacing:.1em;}
+.ab h2.ab-title-sm{letter-spacing:.1em;text-transform:uppercase;}
+.ab-intro p{line-height:1.464;letter-spacing:.05em;}
+.ab-svc-item span{font-size:calc(var(--u)*28);line-height:1.25;}
+html:lang(zh) .ab-svc-item span{font-size:calc(var(--u)*38);letter-spacing:.1em;white-space:nowrap;}
+.ab-num{font-size:calc(var(--u)*200);}
+.ab-num sub{font-size:calc(var(--u)*50);font-weight:800;margin-bottom:calc(var(--u)*40);}
+.ab-v2 .ab-num,.ab-v3 .ab-num{font-size:calc(var(--u)*279);}
+.ab-v2 .ab-num sub,.ab-v3 .ab-num sub{font-size:calc(var(--u)*70);margin-bottom:calc(var(--u)*56);}
+.ab h3{font-size:calc(var(--u)*28);line-height:1.15;}
+.ab-v2 h3{font-size:calc(var(--u)*26);}
+.ab-card-text p,.ab-tile-text p{font-size:calc(var(--u)*28);line-height:1.68;letter-spacing:.05em;}
+.ab-tile>b{font-size:calc(var(--u)*120);line-height:1.15;}
+.ab-more strong{letter-spacing:.1em;}
+.ab-page .page-hero h1{font-weight:700;font-size:calc(min(1px,0.0520833vw)*46);letter-spacing:.1em;color:#E4E4E4;}
+.ab-page .page-hero .hero-overlay p{font-weight:300;font-size:calc(min(1px,0.0520833vw)*38);line-height:1.263;letter-spacing:0;color:#EBE6DF;}
+.ab-page h2[data-en="Get In Touch"]{font-size:calc(min(1px,0.0520833vw)*50)!important;letter-spacing:.1em!important;color:#EBE6DF!important;}
+@media(max-width:900px){
+  .ab-svc-item span,html:lang(zh) .ab-svc-item span{font-size:.9rem;white-space:normal;}
+  .ab-num,.ab-v2 .ab-num,.ab-v3 .ab-num{font-size:3.6rem;}
+  .ab-num sub,.ab-v2 .ab-num sub,.ab-v3 .ab-num sub{font-size:1.4rem;margin-bottom:.4rem;}
+  .ab h3,.ab-v2 h3{font-size:.9rem;line-height:1.35;}
+  .ab-card-text p{font-size:.85rem;line-height:1.6;}
+  .ab-tile-text h3{font-size:.75rem;}
+  .ab-tile-text p{font-size:.72rem;line-height:1.55;}
+  .ab-tile>b{font-size:42px;}
+  .ab-page .page-hero h1{font-size:1.5rem;}
+  .ab-page .page-hero .hero-overlay p{font-size:.95rem;line-height:1.5;}
+  .ab-page h2[data-en="Get In Touch"]{font-size:1.5rem!important;}
+}
+/* keep the four service boxes identical whatever their content */
+.ab-svc{grid-template-columns:repeat(4,minmax(0,1fr));}
+.ab-svc-item{min-width:0;min-height:0;}
+.ab-num{min-height:0;}
+@media(max-width:900px){.ab-svc{grid-template-columns:repeat(2,minmax(0,1fr));}}
