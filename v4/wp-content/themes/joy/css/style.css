@@ -891,20 +891,21 @@ html[lang="zh"] .ins-title,html[lang="zh"] .ins-card-body .ins-card-title{font-f
 
 .ab .featured-sec{padding:clamp(48px,4.7vw,90px) 0 clamp(56px,5.2vw,100px);}
 
-/* Side margins (kept last so they win): 70px on the Insights list and on single article / project pages;
-   the body TEXT of single pages sits a further 250px in, i.e. 320px from the edges. */
+/* Side margins (kept last so they win): 70px on the Insights list; on single article / project pages the
+   body text AND photos sit 320px from the edges (hero title and the related block below stay at 70px). */
 @media(min-width:901px){
-  body.post-type-archive-insight,body.tax-insight_topic,body.single-insight,body.single-project{--side:calc(min(1px,0.0520833vw)*70);--in:calc(min(1px,0.0520833vw)*250);}
+  body.post-type-archive-insight,body.tax-insight_topic,body.single-insight,body.single-project{--side:calc(min(1px,0.0520833vw)*70);--body-side:calc(min(1px,0.0520833vw)*320);}
   body.post-type-archive-insight .container:not(.nav),body.tax-insight_topic .container:not(.nav),
   body.single-insight .container:not(.nav),body.single-project .container:not(.nav){width:100%;max-width:none;padding-left:var(--side);padding-right:var(--side);}
+  body.single-project section:not(.page-hero):not(.featured-sec)>.container{padding-left:var(--body-side);padding-right:var(--body-side);}
   body.post-type-archive-insight .ins-card-body.ins-container,body.tax-insight_topic .ins-card-body.ins-container{width:calc(100% - 2 * var(--side));}
-  body.single-insight .ins-body-bg,body.single-project .pj-rows{padding-left:var(--side);padding-right:var(--side);}
-  body.single-insight .ins-head,body.single-project .pj-head,body.single-project .pj-vision,body.single-project .pj-nav{padding-left:calc(var(--side) + var(--in));padding-right:calc(var(--side) + var(--in));}
+  body.single-insight .ins-head,body.single-insight .ins-body-bg,
+  body.single-project .pj-head,body.single-project .pj-vision,body.single-project .pj-rows,body.single-project .pj-nav{padding-left:var(--body-side);padding-right:var(--body-side);}
   body.single-insight .ins-head,body.single-insight .ins-body,body.single-insight .ins-foot,
   body.single-project .pj-head-in,body.single-project .pj-vision-in,body.single-project .pj-rows-in,body.single-project .pj-nav{max-width:none;}
-  body.single-insight .ins-body>div>:is(p,h2,h3,h4,blockquote):not(:has(img)){margin-left:var(--in);margin-right:var(--in);}
-  body.single-insight .ins-body>div>:is(ul,ol){margin-left:calc(var(--in) + 1.4em);margin-right:var(--in);}
-  body.single-insight .ins-foot,body.single-project .pj-rows .pj-text{margin-left:var(--in);margin-right:var(--in);}
+  /* small section titles on the Insights list: centred on the 1920 design width (768.5px each side for DESIGN INSIGHT) */
+  body .ins-panel{overflow-x:clip;}
+  body .ins-panel .ins-sec-title{width:100vw;}
 }
 /* project page text reads left to right */
 body.single-project .pj-head-in,body.single-project .pj-vision,body.single-project .pj-rows .pj-text{text-align:left;}
