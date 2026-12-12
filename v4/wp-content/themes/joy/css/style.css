@@ -904,3 +904,6 @@ html[lang="zh"] .ins-title,html[lang="zh"] .ins-card-body .ins-card-title{font-f
   body.single-project .pj-head-in,body.single-project .pj-vision-in,body.single-project .pj-rows-in{max-width:none;}
   body.single-project .pj-nav{max-width:none;padding-left:var(--side);padding-right:var(--side);}
 }
+
+/* company address rows left blank in the current language take no space */
+.info-block p:empty{display:none;}
