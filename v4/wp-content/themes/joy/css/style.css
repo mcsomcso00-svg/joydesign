@@ -952,3 +952,8 @@ body .ins-card-foot .ins-more span{border-bottom:0;}
 .info-block p:empty{display:none;}
 
 @media(min-width:901px){html[lang] body .ins-card-body .ins-card-title{margin-right:0;}}
+
+/* every page: banner headline is 50px on the 1920 design (XD D4); phones keep their own sizes */
+@media(min-width:901px){
+  html body .hero .hero-overlay h1,html body .page-hero .hero-overlay h1{font-size:max(1.6rem,calc(min(1px,0.0520833vw)*50));}
+}
