@@ -838,3 +838,37 @@ html:lang(zh) .ab-svc-item span{font-size:calc(var(--u)*38);letter-spacing:.1em;
 }
 @media(max-width:900px){ .ab{--box:calc(100% - 48px);} .ab-box,.ab-box.ab-wide{width:calc(100% - 48px);} }
 @media(min-width:901px){ .pj-rows{padding-left:12.5vw;padding-right:12.5vw;} }
+
+/* ===== XD D4 (2026-12) ===== */
+/* 閱讀全文 squares: hidden until the link is hovered — small one first, then the big one.
+   Touch screens have no hover, so they keep showing. */
+@media(hover:hover){
+  .ins-card-foot .ins-more::before,.ins-card-foot .ins-more::after{opacity:0;transform:scale(.3);transition:opacity .2s ease,transform .3s var(--ease);}
+  .ins-card-foot .ins-more:hover::after,.ins-card-foot .ins-more:focus-visible::after{opacity:1;transform:none;transition-delay:0s;}
+  .ins-card-foot .ins-more:hover::before,.ins-card-foot .ins-more:focus-visible::before{opacity:1;transform:none;transition-delay:.22s;}
+}
+/* pager: thin « », bold ‹ › */
+.ins-pager button.arrow{font-family:Arial,sans-serif;font-weight:700;}
+.ins-pager button.arrow:first-child,.ins-pager button.arrow:last-child{font-weight:400;}
+/* article titles: the same face and size on the list and on the article page */
+.ins-title,.ins-card-body .ins-card-title{--t:min(1px,0.0520833vw);}
+html:not([lang="zh"]) .ins-title,html:not([lang="zh"]) .ins-card-body .ins-card-title{font-family:'Playfair Display','Noto Serif TC',serif;font-weight:600;font-size:calc(var(--t)*50);line-height:1.34;}
+html[lang="zh"] .ins-title,html[lang="zh"] .ins-card-body .ins-card-title{font-family:'Noto Serif TC',serif;font-weight:600;font-size:calc(var(--t)*54);line-height:1.43;}
+html[data-script="sc"] .ins-title,html[data-script="sc"] .ins-card-body .ins-card-title{font-family:'Noto Serif SC','Noto Serif TC',serif;}
+@media(max-width:900px){
+  html:not([lang="zh"]) .ins-title,html:not([lang="zh"]) .ins-card-body .ins-card-title,
+  html[lang="zh"] .ins-title,html[lang="zh"] .ins-card-body .ins-card-title{font-size:1.45rem;}
+}
+/* two photo rows typed one after the other read as one block */
+.ins-body .ins-photos:has(+ .ins-photos){margin-bottom:0;}
+.ins-body .ins-photos + .ins-photos{margin-top:clamp(8px,1.4vw,20px);}
+/* text block between photo rows on a project page */
+.pj-rows .pj-text{max-width:960px;margin:clamp(28px,3.6vw,70px) auto;text-align:center;white-space:pre-line;font-weight:300;font-size:clamp(1rem,1.46vw,1.75rem);line-height:1.6;color:var(--dark);}
+.pj-rows .pj-text:first-child{margin-top:0;}
+/* Process page: photo above the steps swaps on hover / tap */
+.ab-swap{position:relative;cursor:pointer;}
+.ab-swap img{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;}
+.ab-swap img.on{opacity:1;}
+.ab-v2 .ab-tile{cursor:pointer;}
+.ab-v2 .ab-tile>b,.ab-v2 .ab-tile-text{transition:background .25s;}
+.ab-v2 .ab-tile.on>b,.ab-v2 .ab-tile.on .ab-tile-text{background:#d3ccc0;}
