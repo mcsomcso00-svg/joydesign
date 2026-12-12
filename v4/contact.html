@@ -114,18 +114,78 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   </div>
 </section>
 
+<!-- Map: MapLibre + OpenFreeMap tiles (free, no API key), coloured like Snazzy Maps "Retro Simplified" -->
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-function joyInitMap(){
-  var center = { lat: 22.27963, lng: 114.18180 };
-  var styles = [{"featureType":"all","elementType":"geometry","stylers":[{"color":"#ebe3cd"}]},{"featureType":"all","elementType":"labels.text.fill","stylers":[{"color":"#523735"}]},{"featureType":"all","elementType":"labels.text.stroke","stylers":[{"color":"#f5f1e6"}]},{"featureType":"administrative","elementType":"geometry.stroke","stylers":[{"color":"#c9b2a6"}]},{"featureType":"administrative","elementType":"labels","stylers":[{"visibility":"off"}]},{"featureType":"administrative.locality","elementType":"labels.text","stylers":[{"visibility":"on"}]},{"featureType":"administrative.neighborhood","elementType":"labels.text","stylers":[{"visibility":"on"}]},{"featureType":"landscape.natural","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},{"featureType":"poi","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},{"featureType":"poi","elementType":"labels","stylers":[{"visibility":"off"}]},{"featureType":"poi.park","elementType":"geometry.fill","stylers":[{"color":"#a5b076"}]},{"featureType":"road","elementType":"geometry","stylers":[{"color":"#f5f1e6"}]},{"featureType":"road","elementType":"labels","stylers":[{"visibility":"simplified"}]},{"featureType":"road.highway","elementType":"geometry","stylers":[{"color":"#f8c967"}]},{"featureType":"road.highway","elementType":"geometry.stroke","stylers":[{"color":"#e9bc62"}]},{"featureType":"road.arterial","elementType":"geometry","stylers":[{"color":"#fdfcf8"}]},{"featureType":"water","elementType":"geometry.fill","stylers":[{"color":"#b9d3c2"}]},{"featureType":"water","elementType":"labels.text.fill","stylers":[{"color":"#92998d"}]}];
-  var map = new google.maps.Map(document.getElementById('joy-map'), {
-    center: center, zoom: 16, styles: styles,
-    mapTypeControl: false, streetViewControl: false, fullscreenControl: true
+(function(){
+  var box = document.getElementById('joy-map');
+  if (!box || !window.maplibregl) return;
+  var center = [114.18180, 22.27963];   // longitude, latitude
+
+  function labelText(){
+    var h = document.documentElement;
+    if (h.lang !== 'zh') return ['coalesce', ['get','name:en'], ['get','name:latin'], ['get','name']];
+    var first = h.getAttribute('data-script') === 'sc' ? 'name:zh-Hans' : 'name:zh-Hant';
+    return ['coalesce', ['get', first], ['get','name:zh'], ['get','name']];
+  }
+
+  function recolour(style){
+    style.layers.forEach(function(l){
+      var src = l['source-layer'] || '', id = l.id, p = l.paint || (l.paint = {}), o = l.layout || (l.layout = {});
+      if (l.type === 'background') p['background-color'] = '#ebe3cd';
+      else if (l.type === 'fill' || l.type === 'fill-extrusion') {
+        var c = src === 'water' ? '#b9d3c2' : (src === 'park' || /park|grass|wood|forest/.test(id)) ? '#a5b076' : '#dfd2ae';
+        delete p['fill-pattern'];
+        p[l.type + '-color'] = c;
+        if (l.type === 'fill') p['fill-outline-color'] = c;
+      }
+      else if (l.type === 'line') {
+        if (src === 'water' || src === 'waterway') p['line-color'] = '#b9d3c2';
+        else if (src === 'boundary') p['line-color'] = '#c9b2a6';
+        else if (src === 'park') p['line-color'] = '#a5b076';
+        else if (src === 'transportation') {
+          var casing = /casing/.test(id);
+          if (/rail|transit|ferry|pier/.test(id)) p['line-color'] = '#d3c6a4';
+          else if (/motorway|trunk/.test(id)) p['line-color'] = casing ? '#e9bc62' : '#f8c967';
+          else if (/primary|secondary|tertiary/.test(id)) p['line-color'] = casing ? '#e2d8bd' : '#fdfcf8';
+          else p['line-color'] = casing ? '#e2d8bd' : '#f5f1e6';
+        }
+        else p['line-color'] = '#dfd2ae';
+      }
+      else if (l.type === 'symbol') {
+        if (src === 'poi' || /shield|oneway|poi/.test(id)) { o.visibility = 'none'; return; }
+        p['text-color'] = /water/.test(src) ? '#92998d' : '#523735';
+        p['text-halo-color'] = '#f5f1e6';
+        p['text-halo-width'] = 1.2;
+        if (o['text-field'] && src !== 'transportation_name_ref') o['text-field'] = labelText();
+      }
+    });
+    return style;
+  }
+
+  fetch('https://tiles.openfreemap.org/styles/bright').then(function(r){ return r.json(); }).then(function(style){
+    var map = new maplibregl.Map({
+      container: box, style: recolour(style), center: center, zoom: 15.2,
+      cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true }
+    });
+    map.touchZoomRotate.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    map.addControl(new maplibregl.FullscreenControl(), 'top-right');
+    new maplibregl.Marker({ color: '#c5221f' }).setLngLat(center).addTo(map).getElement().title = 'JOY Interior Design';
+
+    function relabel(){
+      map.getStyle().layers.forEach(function(l){
+        if (l.type === 'symbol' && l.layout && l.layout['text-field']) map.setLayoutProperty(l.id, 'text-field', labelText());
+      });
+    }
+    map.on('load', function(){
+      relabel();
+      new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang','data-script'] });
+    });
   });
-  new google.maps.Marker({ position: center, map: map, title: 'JOY Interior Design' });
-}
+})();
 </script>
-<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDv6-L4zEHTHb2IgmSWBLRk02TlQuVxGnQ&callback=joyInitMap"></script>
 
 <footer class="site-footer">
   <div class="container">
