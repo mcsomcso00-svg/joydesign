@@ -821,23 +821,15 @@ html:lang(zh) .ab-svc-item span{font-size:calc(var(--u)*38);letter-spacing:.1em;
 @media(max-width:900px){.ab-svc{grid-template-columns:repeat(2,minmax(0,1fr));}}
 /* XD D3: the hero photo starts at the very top and the menu bar lies over it */
 .ab-page .page-hero{margin-top:calc(-1 * var(--header-h));max-height:100vh;}
-/* ===== Side breathing room on every page: 240px each side at 1920 (content <= 1440).
-   Full-width photos (hero, article banner, slider) stay full-bleed. ===== */
+/* ===== Side margins (at 1920). Full-width photos and bars stay full-bleed.
+   - Insights list / topic pages: 70px
+   - Single article and single project pages: 150px
+   - All other pages: same as the live site (.container padding, 59px) ===== */
 @media(min-width:901px){
-  .container:not(.nav){width:75vw;max-width:1440px;padding-left:0;padding-right:0;}
-  .ab-v2,.ab-v3{--box:calc(var(--u)*1440);}
-  .ab-box.ab-wide{width:calc(var(--u)*1440);}
-  .ab .ab-intro .ab-box{width:calc(var(--u)*1280);}
-  .ab-v2 .ab-num,.ab-v3 .ab-num{font-size:calc(var(--u)*226);}
-  .ab-v2 .ab-num sub,.ab-v3 .ab-num sub{font-size:calc(var(--u)*57);margin-bottom:calc(var(--u)*45);}
-  .ab-tilesrow{gap:calc(var(--u)*46);}
-}
-@media(min-width:901px){
-  /* article text, project text blocks: same side margin as the rest */
-  .ins-body-bg,.pj-head,.pj-vision{padding-left:12.5vw;padding-right:12.5vw;}
+  .ab,.ab-v2,.ab-v3{--box:calc(100% - 118px);}
+  .ab-box.ab-wide{width:var(--box);}
 }
 @media(max-width:900px){ .ab{--box:calc(100% - 48px);} .ab-box,.ab-box.ab-wide{width:calc(100% - 48px);} }
-@media(min-width:901px){ .pj-rows{padding-left:12.5vw;padding-right:12.5vw;} }
 
 /* ===== XD D4 (2026-12) ===== */
 /* 閱讀全文 squares: hidden until the link is hovered — small one first, then the big one.
@@ -898,3 +890,17 @@ html[lang="zh"] .ins-title,html[lang="zh"] .ins-card-body .ins-card-title{font-f
 .ins-card-media::before{display:none;}
 
 .ab .featured-sec{padding:clamp(48px,4.7vw,90px) 0 clamp(56px,5.2vw,100px);}
+
+/* Side margins: Insights list 70px, single article / project 150px (kept last so they win) */
+@media(min-width:901px){
+  body.post-type-archive-insight,body.tax-insight_topic{--side:calc(min(1px,0.0520833vw)*70);}
+  body.single-insight,body.single-project{--side:calc(min(1px,0.0520833vw)*150);}
+  body.post-type-archive-insight .container:not(.nav),body.tax-insight_topic .container:not(.nav),
+  body.single-insight .container:not(.nav),body.single-project .container:not(.nav){width:100%;max-width:none;padding-left:var(--side);padding-right:var(--side);}
+  body.post-type-archive-insight .ins-card-body.ins-container,body.tax-insight_topic .ins-card-body.ins-container{width:calc(100% - 2 * var(--side));}
+  body.single-insight .ins-head,body.single-insight .ins-body-bg,
+  body.single-project .pj-head,body.single-project .pj-vision,body.single-project .pj-rows{padding-left:var(--side);padding-right:var(--side);}
+  body.single-insight .ins-head,body.single-insight .ins-body,body.single-insight .ins-foot,
+  body.single-project .pj-head-in,body.single-project .pj-vision-in,body.single-project .pj-rows-in{max-width:none;}
+  body.single-project .pj-nav{max-width:none;padding-left:var(--side);padding-right:var(--side);}
+}
