@@ -957,3 +957,11 @@ body .ins-card-foot .ins-more span{border-bottom:0;}
 @media(min-width:901px){
   html body .hero .hero-overlay h1,html body .page-hero .hero-overlay h1{font-size:max(1.6rem,calc(min(1px,0.0520833vw)*50));}
 }
+
+/* Tables inside article text */
+.ins-body .ins-table-wrap{margin:0 0 1.6em;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.ins-body .ins-table{width:100%;border-collapse:collapse;font-size:.82em;line-height:1.5;border:1px solid #cfc8bd;}
+.ins-body .ins-table th,.ins-body .ins-table td{border:1px solid #cfc8bd;padding:.55em .8em;text-align:left;vertical-align:top;font-weight:300;}
+.ins-body .ins-table th{background:#ebe6df;font-weight:500;}
+.ins-body .ins-table td:first-child{font-weight:400;}
+@media(max-width:900px){.ins-body .ins-table{min-width:560px;font-size:.9em;}}
