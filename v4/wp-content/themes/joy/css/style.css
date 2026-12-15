@@ -965,3 +965,12 @@ body .ins-card-foot .ins-more span{border-bottom:0;}
 .ins-body .ins-table th{background:#ebe6df;font-weight:500;}
 .ins-body .ins-table td:first-child{font-weight:400;}
 @media(max-width:900px){.ins-body .ins-table{min-width:560px;font-size:.9em;}}
+
+/* D6: insight list cards 240px from each side with square covers; no tab underline; project head centred, body text left */
+.ins-tab::after,.ins-tab:hover::after,.ins-tab.active::after{display:none;}
+@media(min-width:901px){
+  body.post-type-archive-insight .ins-card-body.ins-container,body.tax-insight_topic .ins-card-body.ins-container{width:calc(100% - 2 * min(1px,0.0520833vw) * 240);grid-template-columns:687fr 718fr;column-gap:calc(min(1px,0.0520833vw)*35);}
+  html body .ins-card-body .ins-card-img{aspect-ratio:1/1;}
+}
+body.single-project .pj-head-in{text-align:center;}
+body.single-project .pj-vision .pj-vh{text-align:center;}
