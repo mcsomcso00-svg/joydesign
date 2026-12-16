@@ -541,20 +541,7 @@ body .pj-vision + .pj-rows,body .pj-vision ~ .pj-rows{margin-top:0;}
 /* =========================================================
    HOME — type sizes from the 261125 XD design (home only, scales down with the viewport)
    ========================================================= */
-body.home .hero-overlay h1{font-family:var(--font-head);font-weight:600;font-size:clamp(1.8rem,2.6vw,3.125rem);letter-spacing:.1em;line-height:1.6;color:var(--cream);}
-body.home .hero-overlay p{font-size:clamp(1rem,1.3vw,1.5rem);}
-body.home .hero-dots{left:max(24px,calc(50% - 890px));bottom:clamp(20px,2.4vw,50px);gap:clamp(10px,1.1vw,20px);}
-body.home .hero-dots button{width:clamp(16px,1.56vw,30px);height:clamp(16px,1.56vw,30px);}
-body.home .eyebrow{font-family:var(--font-head);font-weight:600;font-size:clamp(1.4rem,2.6vw,3.125rem);letter-spacing:.1em;line-height:1.2;text-transform:uppercase;color:var(--dark);margin-bottom:clamp(12px,1.6vw,30px);}
-body.home .lead{font-family:var(--font-body);font-weight:100;font-size:clamp(1.05rem,1.98vw,2.375rem);line-height:1.26;letter-spacing:0;color:var(--dark);margin-bottom:clamp(20px,2.2vw,42px);}
-body.home .btn{font-family:var(--font-ui);font-weight:500;font-size:clamp(1rem,1.67vw,2rem);letter-spacing:.05em;line-height:1.5;padding:.15em .55em;border-radius:0;color:var(--cream);background:var(--clay);}
-body.home .btn:hover{background:var(--clay-dark);}
-body.home .hero + section .btn{background:var(--olive);}
-body.home .hero + section .btn:hover{background:#68664f;}
-body.home .section-title{font-size:clamp(1.3rem,1.98vw,2.375rem);letter-spacing:.1em;line-height:1.2;color:var(--dark);margin-bottom:clamp(20px,2.4vw,44px);}
 .latest figcaption{font-family:var(--font-card);font-weight:600;font-size:clamp(1rem,1.67vw,2rem);letter-spacing:.1em;line-height:1.2;color:var(--dark);margin-top:clamp(8px,.8vw,16px);}
-body.home .hero-overlay{padding-bottom:clamp(72px,6.8vw,130px);}
-@media(max-width:560px){ body.home .hero-overlay{padding-bottom:72px;} }
 
 /* Insights pager: « ‹ 1 2 3 › » — current page = dark circle */
 .ins-pager{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2.4vw,46px);margin-top:clamp(10px,2vw,40px);}
@@ -975,15 +962,6 @@ body .ins-card-foot .ins-more span{border-bottom:0;}
 body.single-project .pj-head-in{text-align:center;}
 body.single-project .pj-vision .pj-vh{text-align:center;}
 
-/* D7: home hero matches XD - text and dots start at 70px, dots are 30px filled circles 70px apart, title leading 60 */
-@media(min-width:901px){
-  body.home .hero-overlay{padding-bottom:calc(min(1px,0.0520833vw)*158);}
-  body.home .hero-overlay .container{max-width:none;padding-left:calc(min(1px,0.0520833vw)*70);padding-right:calc(min(1px,0.0520833vw)*70);}
-  html body.home .hero-overlay h1{line-height:calc(min(1px,0.0520833vw)*60);}
-  body.home .hero-dots{left:calc(min(1px,0.0520833vw)*70);bottom:calc(min(1px,0.0520833vw)*56);gap:calc(min(1px,0.0520833vw)*40);}
-  body.home .hero-dots button{width:calc(min(1px,0.0520833vw)*30);height:calc(min(1px,0.0520833vw)*30);border:0;background:rgba(255,255,255,.55);}
-  body.home .hero-dots button.active{background:#fff;}
-}
 
 /* D8: the top menu bar and the insight tab bar are both 120px high at 1920 (XD) */
 @media(min-width:901px){
@@ -1001,3 +979,9 @@ body.single-project .pj-vision .pj-vh{text-align:center;}
   html body .ab .ab-tile-text h3{margin:calc(min(1px,0.0520833vw)*13.5) calc(min(1px,0.0520833vw)*-12) 0 calc(min(1px,0.0520833vw)*4);letter-spacing:0;height:calc(min(1px,0.0520833vw)*66);display:flex;align-items:center;justify-content:flex-start;text-align:left;font-family:var(--font-body),sans-serif;font-weight:700;font-size:calc(min(1px,0.0520833vw)*26);line-height:calc(min(1px,0.0520833vw)*33);}
   html body .ab .ab-tile-text h3 + p{margin-top:calc(min(1px,0.0520833vw)*6.5);padding-top:calc(min(1px,0.0520833vw)*19);text-align:left;font-weight:300;font-size:calc(min(1px,0.0520833vw)*26);line-height:calc(min(1px,0.0520833vw)*33);letter-spacing:0;}
 }
+
+/* D10: home page follows the live design; only the FAQ section is new, sized like the live text (title 25.6, questions and answers 16) */
+body.home .faq-sec .section-title{font-size:25.6px;letter-spacing:.18em;line-height:1.25;}
+body.home .faq-item summary{font-family:var(--font-body),sans-serif;font-weight:600;font-size:16px;letter-spacing:0;line-height:1.5;padding-top:14px;padding-bottom:14px;}
+body.home .faq-item p{font-family:var(--font-body),sans-serif;font-weight:300;font-size:16px;line-height:1.7;}
+body.home .latest figcaption{font-family:var(--font-body),sans-serif;font-weight:600;font-size:16px;letter-spacing:0;line-height:1.5;}
