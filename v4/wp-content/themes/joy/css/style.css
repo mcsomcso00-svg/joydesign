@@ -984,3 +984,9 @@ body.single-project .pj-vision .pj-vh{text-align:center;}
   body.home .hero-dots button{width:calc(min(1px,0.0520833vw)*30);height:calc(min(1px,0.0520833vw)*30);border:0;background:rgba(255,255,255,.55);}
   body.home .hero-dots button.active{background:#fff;}
 }
+
+/* D8: the top menu bar and the insight tab bar are both 120px high at 1920 (XD) */
+@media(min-width:901px){
+  :root{--header-h:calc(min(1px,0.0520833vw)*120);}
+  html body .ins-tabs-in{height:calc(min(1px,0.0520833vw)*120);padding-top:0;padding-bottom:0;align-items:center;box-sizing:border-box;}
+}
