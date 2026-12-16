@@ -974,3 +974,13 @@ body .ins-card-foot .ins-more span{border-bottom:0;}
 }
 body.single-project .pj-head-in{text-align:center;}
 body.single-project .pj-vision .pj-vh{text-align:center;}
+
+/* D7: home hero matches XD - text and dots start at 70px, dots are 30px filled circles 70px apart, title leading 60 */
+@media(min-width:901px){
+  body.home .hero-overlay{padding-bottom:calc(min(1px,0.0520833vw)*158);}
+  body.home .hero-overlay .container{max-width:none;padding-left:calc(min(1px,0.0520833vw)*70);padding-right:calc(min(1px,0.0520833vw)*70);}
+  html body.home .hero-overlay h1{line-height:calc(min(1px,0.0520833vw)*60);}
+  body.home .hero-dots{left:calc(min(1px,0.0520833vw)*70);bottom:calc(min(1px,0.0520833vw)*56);gap:calc(min(1px,0.0520833vw)*40);}
+  body.home .hero-dots button{width:calc(min(1px,0.0520833vw)*30);height:calc(min(1px,0.0520833vw)*30);border:0;background:rgba(255,255,255,.55);}
+  body.home .hero-dots button.active{background:#fff;}
+}
